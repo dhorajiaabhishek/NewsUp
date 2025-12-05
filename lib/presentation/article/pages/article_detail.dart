@@ -7,10 +7,7 @@ import 'package:new_up/presentation/article/bloc/articles_state.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ArticleDetailPage extends StatelessWidget {
-  const ArticleDetailPage({
-    super.key,
-    required this.articleIndex,
-  });
+  const ArticleDetailPage({super.key, required this.articleIndex});
 
   static const String route = '/articles/details';
   final int articleIndex;
@@ -121,9 +118,9 @@ class ArticleDetailPage extends StatelessWidget {
     return Text(
       article.title,
       style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            height: 1.3,
-          ),
+        fontWeight: FontWeight.bold,
+        height: 1.3,
+      ),
     );
   }
 
@@ -144,17 +141,11 @@ class ArticleDetailPage extends StatelessWidget {
             color: Theme.of(context).textTheme.bodySmall?.color,
           ),
           const SizedBox(width: 6),
-          Text(
-            formattedDate,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
+          Text(formattedDate, style: Theme.of(context).textTheme.bodyMedium),
         ],
       );
     } catch (e) {
-      return Text(
-        publishedAt,
-        style: Theme.of(context).textTheme.bodyMedium,
-      );
+      return Text(publishedAt, style: Theme.of(context).textTheme.bodyMedium);
     }
   }
 
@@ -163,17 +154,17 @@ class ArticleDetailPage extends StatelessWidget {
       return Text(
         'No description available for this article.',
         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7),
-              height: 1.6,
-            ),
+          color: Theme.of(
+            context,
+          ).textTheme.bodyLarge?.color?.withValues(alpha: 0.7),
+          height: 1.6,
+        ),
       );
     }
 
     return Text(
       article.description,
-      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            height: 1.6,
-          ),
+      style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.6),
     );
   }
 
@@ -185,12 +176,10 @@ class ArticleDetailPage extends StatelessWidget {
       child: ElevatedButton(
         onPressed: () async {
           final Uri url = Uri.parse(article.url);
+          print('URL : $url');
           try {
             if (await canLaunchUrl(url)) {
-              await launchUrl(
-                url,
-                mode: LaunchMode.externalApplication,
-              );
+              await launchUrl(url, mode: LaunchMode.externalApplication);
             } else {
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -222,10 +211,7 @@ class ArticleDetailPage extends StatelessWidget {
         ),
         child: const Text(
           'Read Full Article',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
     );
@@ -246,10 +232,7 @@ class ArticleDetailPage extends StatelessWidget {
               color: Theme.of(context).colorScheme.error,
             ),
             const SizedBox(height: 16),
-            Text(
-              message,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
+            Text(message, style: Theme.of(context).textTheme.headlineSmall),
           ],
         ),
       ),
